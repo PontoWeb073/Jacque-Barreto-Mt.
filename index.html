@@ -211,6 +211,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .hero__inner { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-bottom: clamp(56px, 7vw, 96px); }
 .hero__title { font-size: clamp(2.7rem, 1.6rem + 4.6vw, 5.4rem); line-height: 1.02; margin: .1em 0 .4em; letter-spacing: -.025em; }
+h1.eyebrow--pill { font-family: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 15.2px; font-size: .95rem; font-weight: 700; line-height: 1.65; letter-spacing: normal; margin: 0 0 16px; }
+p.hero__title { font-family: var(--f-display); font-weight: 700; }
+.publicos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.publicos .tile h3 { margin-bottom: .4em; }
+.publicos .tile { display: block; }
+.hero .eyebrow--pill { flex-wrap: nowrap; align-items: center; }
+@media (max-width: 480px) { .hero .eyebrow--pill { font-size: .8rem; gap: 8px; } }
 .hero__title em { color: var(--coral-d); font-weight: 600; }
 .hl-wave { position: relative; display: inline-block; white-space: nowrap; }
 .hl-wave svg { position: absolute; left: -2%; bottom: -.12em; width: 104%; height: .32em; overflow: visible; }
@@ -792,7 +799,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    "@id": "https://mtjacquebarreto.com.br/#atendimento",
    "name": "Jacque Barreto | Musicoterapia",
    "url": "https://mtjacquebarreto.com.br/",
-   "description": "Musicoterapia em Ilhéus (BA) para crianças, adultos e idosos.",
+   "description": "Musicoterapia em Ilhéus (BA) para crianças, adultos e idosos, com a musicoterapeuta Jacque Barreto.",
    "image": "https://mtjacquebarreto.com.br/img/compartilhar.jpg",
    "telephone": "+55-73-9182-1452",
    "address": {
@@ -810,6 +817,49 @@ button { font: inherit; color: inherit; cursor: pointer; }
    ],
    "founder": {
     "@id": "https://mtjacquebarreto.com.br/#jacque"
+   },
+   "knowsAbout": [
+    "Musicoterapia",
+    "Musicoterapia infantil",
+    "Musicoterapia para adultos",
+    "Musicoterapia para idosos"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Musicoterapia em Ilhéus",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Musicoterapia infantil em Ilhéus",
+       "description": "Atendimento para crianças, inclusive com TEA (autismo) e atraso de fala.",
+       "provider": {
+        "@id": "https://mtjacquebarreto.com.br/#atendimento"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Musicoterapia para adultos em Ilhéus",
+       "provider": {
+        "@id": "https://mtjacquebarreto.com.br/#atendimento"
+       }
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Musicoterapia para idosos em Ilhéus",
+       "provider": {
+        "@id": "https://mtjacquebarreto.com.br/#atendimento"
+       }
+      }
+     }
+    ]
    }
   },
   {
@@ -830,7 +880,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
    "workLocation": {
     "@type": "City",
     "name": "Ilhéus"
-   }
+   },
+   "worksFor": {
+    "@id": "https://mtjacquebarreto.com.br/#atendimento"
+   },
+   "knowsAbout": [
+    "Musicoterapia",
+    "Biomedicina",
+    "Música"
+   ]
   }
  ]
 }</script>
@@ -880,18 +938,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
       <div class="hero__inner container">
         <div class="hero__text">
-          <p class="eyebrow eyebrow--pill">
+          <h1 class="eyebrow eyebrow--pill">
             <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             Musicoterapia em Ilhéus com Jacque Barreto
-          </p>
+          </h1>
 
-          <h1 id="hero-titulo" class="hero__title">
+          <p id="hero-titulo" class="hero__title">
             A música transforma
             <span class="hl-wave">sons
               <svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 Q 15 2, 28 14 T 54 14 T 80 14 T 106 14 T 132 14 T 158 14 T 184 14 T 198 12" /></svg>
             </span>
             em <em>possibilidades.</em>
-          </h1>
+          </p>
 
           <p class="hero__lead">Um espaço de acolhimento, expressão e desenvolvimento por meio da música.</p>
 
@@ -1022,6 +1080,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
             <button class="xylo__bar" style="--c: #E88FB4; --h: 64%" data-freq="493.88" type="button" aria-label="Nota Si">Si</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= PARA QUEM ================= -->
+    <section class="section section--possib" id="para-quem" aria-labelledby="paraquem-titulo">
+      <div class="container">
+        <header class="section__head section__head--split reveal">
+          <div>
+            <p class="eyebrow">Atendimento em Ilhéus</p>
+            <h2 id="paraquem-titulo" class="section__title">Musicoterapia para crianças, <em>adultos e idosos</em></h2>
+          </div>
+          <p class="section__lead">Jacque atende pessoas de diferentes idades em Ilhéus. Cada acompanhamento é pensado para a história e o momento de quem chega.</p>
+        </header>
+        <ul class="publicos">
+          <li class="tile tile--coral reveal">
+            <h3>Musicoterapia infantil</h3>
+            <p>Atendimento para crianças, inclusive com TEA (autismo) e atraso de fala. A música entra de forma lúdica, com canções, instrumentos e brincadeiras sonoras.</p>
+          </li>
+          <li class="tile tile--sky reveal">
+            <h3>Musicoterapia para adultos</h3>
+            <p>Um espaço de expressão e cuidado por meio da música, respeitando o ritmo de cada pessoa.</p>
+          </li>
+          <li class="tile tile--butter reveal">
+            <h3>Musicoterapia para idosos</h3>
+            <p>Canções, memórias e ritmos usados para estimular a expressão, a cognição e o bem-estar.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -1243,7 +1328,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
           </div>
           <div class="acc">
             <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Musicoterapia é apenas para crianças?<span class="acc__icon" aria-hidden="true"></span></button></h3>
-            <div class="acc__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden><div><p>Não. A Musicoterapia pode atender pessoas de diferentes idades, de bebês a idosos. Para saber se Jacque atende a faixa etária e a necessidade que você procura, é só falar com ela.</p></div></div>
+            <div class="acc__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden><div><p>Não. Jacque atende crianças, adultos e idosos em Ilhéus. Para saber como o acompanhamento funcionaria no seu caso, é só falar com ela.</p></div></div>
           </div>
           <div class="acc">
             <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">Qual é a diferença entre Musicoterapia e aula de música?<span class="acc__icon" aria-hidden="true"></span></button></h3>
@@ -1318,7 +1403,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <div class="container footer__inner">
       <div class="footer__brand">
         <p class="footer__name">Jacque Barreto</p>
-        <p>Musicoterapeuta · Biomédica · Cantora<br>ABMT 1414 – BA · Ilhéus, Bahia</p>
+        <p>Musicoterapeuta · Biomédica · Cantora<br>ABMT 1414 – BA · Ilhéus, Bahia<br>WhatsApp: <a href="https://wa.me/557391821452" target="_blank" rel="noopener">(73) 9182-1452</a></p>
       </div>
       <nav class="footer__nav" aria-label="Links do rodapé">
         <a href="#o-que-e">O que é Musicoterapia</a>
